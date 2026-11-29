@@ -139,11 +139,11 @@
             prediction so a credit team or auditor can check the model's reasoning. A public-data version of the
             method from my MSc thesis.</p>
           <ul class="results">
-            <li>Compared logistic regression, random forest and XGBoost: best <strong>ROC AUC 0.78</strong></li>
-            <li>SHAP shows <strong>recent late payments</strong> drive risk most; age and education matter little</li>
-            <li>Hypothesis tests with effect sizes; gender left out of the model for fairness</li>
+            <li>Compared logistic regression, random forest and XGBoost: best <strong>ROC AUC 0.78</strong> (Gini 0.55)</li>
+            <li>SHAP shows <strong>recent late payments</strong> drive risk most; every decision gets plain-language reasons</li>
+            <li>Bank-style checks: <strong>calibrated probabilities</strong>, a cost-based threshold and a fairness check by sex and age</li>
           </ul>
-          <div class="tools"><span>Python</span><span>scikit-learn</span><span>XGBoost</span><span>SHAP</span><span>SciPy</span></div>
+          <div class="tools"><span>Python</span><span>scikit-learn</span><span>XGBoost</span><span>SHAP</span><span>pytest</span></div>
           <div class="links">
             <a href="https://github.com/RakibShoumik/credit-risk-explainable-ai">Code and results →</a>
           </div>
@@ -156,13 +156,13 @@
           <span class="tag">SQL · Database design · Dashboard</span>
           <h3>Online Retail: SQL Business Analysis</h3>
           <p>Loads about 1 million sales records from a UK online gift shop into MySQL, cleans them, designs a
-            normalised database and answers 11 business questions with SQL.</p>
+            normalised database and answers 14 business and audit questions with SQL.</p>
           <ul class="results">
-            <li>Revenue grew <strong>2.2%</strong>, driven by bigger orders, not more orders</li>
-            <li>Top 10% of customers bring <strong>63% of revenue</strong>; RFM segments and cohort retention</li>
-            <li>Found and removed a mistaken 74,215-unit order that would have distorted the results</li>
+            <li>Revenue grew <strong>2.2%</strong> from bigger orders, not more orders; the top 10% of customers bring <strong>63% of revenue</strong></li>
+            <li>RFM segments, cohort retention and market-basket analysis (which products are bought together)</li>
+            <li>Audit checks: <strong>Benford's law</strong> test, outlier detection, and 10 data-quality tests that run automatically</li>
           </ul>
-          <div class="tools"><span>MySQL</span><span>CTEs</span><span>Window functions</span><span>Python</span><span>Plotly</span></div>
+          <div class="tools"><span>MySQL</span><span>CTEs</span><span>Window functions</span><span>GitHub Actions</span><span>Plotly</span></div>
           <div class="links">
             <a href="https://rakibshoumik.github.io/sql-business-dashboard/">Live dashboard →</a>
             <a href="https://github.com/RakibShoumik/sql-business-dashboard">SQL and code →</a>
