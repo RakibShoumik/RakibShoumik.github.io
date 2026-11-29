@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Syed Rakibul Hasan</title>
+<meta name="description" content="Syed Rakibul Hasan: data analyst and statistician. Portfolio projects in machine learning, explainable AI and SQL.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231F6B4F'/%3E%3Ctext x='32' y='42' font-family='Georgia,serif' font-size='28' fill='white' text-anchor='middle'%3ESR%3C/text%3E%3C/svg%3E">
+<style>
+  :root {
+    color-scheme: light;
+    --bg: #f7f7f4;
+    --surface: #ffffff;
+    --text: #141414;
+    --text-2: #4c4b47;
+    --muted: #75746f;
+    --line: #e4e2dc;
+    --accent: #1f6b4f;
+    --accent-soft: #e6f0eb;
+    --shadow: 0 1px 2px rgba(0, 0, 0, .04), 0 4px 16px rgba(0, 0, 0, .04);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      color-scheme: dark;
+      --bg: #141513;
+      --surface: #1c1d1b;
+      --text: #f0efec;
+      --text-2: #c4c3bd;
+      --muted: #94938d;
+      --line: #2f302d;
+      --accent: #5fbf95;
+      --accent-soft: #1d2b25;
+      --shadow: none;
+    }
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font: 16px/1.6 Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: var(--accent); }
+  .wrap { max-width: 980px; margin: 0 auto; padding: 0 16px; }
+  h1, h2, h3 { font-family: Georgia, "Times New Roman", serif; font-weight: 600; letter-spacing: -0.01em; }
+
+  /* Header */
+  header { padding: 72px 0 40px; }
+  .eyebrow { color: var(--accent); font-weight: 600; font-size: 15px; margin: 0 0 8px; }
+  h1 { font-size: clamp(34px, 6vw, 52px); line-height: 1.1; margin: 0 0 14px; }
+  .lead { font-size: 18px; color: var(--text-2); max-width: 640px; margin: 0 0 24px; }
+  .meta { color: var(--muted); font-size: 15px; margin: 0 0 24px; }
+  .buttons { display: flex; flex-wrap: wrap; gap: 10px; }
+  .btn {
+    display: inline-block; padding: 10px 18px; border-radius: 999px; font-weight: 600; font-size: 15px;
+    text-decoration: none; border: 1px solid var(--accent);
+  }
+  .btn.primary { background: var(--accent); color: var(--bg); }
+  .btn.ghost { color: var(--accent); background: transparent; }
+
+  /* Sections */
+  section { padding: 32px 0; }
+  h2 { font-size: 26px; margin: 0 0 6px; }
+  .section-note { color: var(--muted); margin: 0 0 20px; font-size: 15px; }
+
+  /* Project cards */
+  .projects { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+  .card {
+    background: var(--surface); border: 1px solid var(--line); border-radius: 16px; overflow: hidden;
+    box-shadow: var(--shadow); display: flex; flex-direction: column;
+  }
+  .card img {
+    width: 100%; aspect-ratio: 16 / 10; object-fit: contain; background: #fff;
+    border-bottom: 1px solid var(--line); display: block;
+  }
+  .card-body { padding: 20px; display: flex; flex-direction: column; gap: 12px; flex: 1; }
+  .tag {
+    align-self: flex-start; font-size: 12px; font-weight: 600; color: var(--accent);
+    background: var(--accent-soft); border-radius: 999px; padding: 3px 10px;
+  }
+  h3 { font-size: 21px; line-height: 1.25; margin: 0; }
+  .card p { margin: 0; color: var(--text-2); }
+  .results { margin: 0; padding-left: 18px; color: var(--text-2); }
+  .results li { margin: 2px 0; }
+  .results strong { color: var(--text); }
+  .tools { display: flex; flex-wrap: wrap; gap: 6px; }
+  .tools span { font-size: 13px; color: var(--text-2); border: 1px solid var(--line); border-radius: 6px; padding: 2px 8px; }
+  .links { display: flex; flex-wrap: wrap; gap: 16px; margin-top: auto; padding-top: 4px; }
+  .links a { font-weight: 600; text-decoration: none; }
+  .links a:hover { text-decoration: underline; }
+
+  /* Lists */
+  .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+  .panel { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 20px; box-shadow: var(--shadow); }
+  .panel ul { margin: 0; padding-left: 18px; color: var(--text-2); }
+  .panel li { margin: 6px 0; }
+  .panel li strong { color: var(--text); }
+  .edu { display: grid; gap: 12px; }
+  .edu-row { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+  .edu-row .what { font-weight: 600; }
+  .edu-row .where { color: var(--text-2); }
+  .edu-row .when { color: var(--muted); white-space: nowrap; }
+
+  footer { padding: 32px 0 56px; color: var(--muted); font-size: 14px; border-top: 1px solid var(--line); margin-top: 24px; }
+
+  @media (max-width: 760px) {
+    header { padding: 48px 0 24px; }
+    .projects, .grid-2 { grid-template-columns: 1fr; }
+    .lead { font-size: 17px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <p class="eyebrow">Data Analyst · Statistician · Machine Learning</p>
+    <h1>Syed Rakibul Hasan</h1>
+    <p class="lead">I'm a statistician with an MSc in Applied Statistics and Data Science. I like taking messy data,
+      finding out what it really says, and explaining the answer in plain language.</p>
+    <p class="meta">Dhaka, Bangladesh</p>
+    <div class="buttons">
+      <a class="btn primary" href="#projects">See my projects</a>
+      <a class="btn ghost" href="https://github.com/RakibShoumik">GitHub profile</a>
+    </div>
+  </header>
+
+  <section id="projects">
+    <h2>Portfolio projects</h2>
+    <p class="section-note">Personal projects built on free public datasets. They are not client or paid work.</p>
+    <div class="projects">
+      <article class="card">
+        <img src="images/credit-risk-shap.png" alt="SHAP beeswarm chart showing that late payments push predicted default risk up" loading="lazy">
+        <div class="card-body">
+          <span class="tag">Machine learning · Explainable AI</span>
+          <h3>Credit Risk Prediction with Explainable AI</h3>
+          <p>Predicts which of 30,000 credit card customers will miss their next payment, then explains every
+            prediction so a credit team or auditor can check the model's reasoning. A public-data version of the
+            method from my MSc thesis.</p>
+          <ul class="results">
+            <li>Compared logistic regression, random forest and XGBoost: best <strong>ROC AUC 0.78</strong></li>
+            <li>SHAP shows <strong>recent late payments</strong> drive risk most; age and education matter little</li>
+            <li>Hypothesis tests with effect sizes; gender left out of the model for fairness</li>
+          </ul>
+          <div class="tools"><span>Python</span><span>scikit-learn</span><span>XGBoost</span><span>SHAP</span><span>SciPy</span></div>
+          <div class="links">
+            <a href="https://github.com/RakibShoumik/credit-risk-explainable-ai">Code and results →</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="card">
+        <img src="images/sql-dashboard.png" alt="Online retail dashboard with revenue, orders, customers and monthly revenue chart" loading="lazy">
+        <div class="card-body">
+          <span class="tag">SQL · Database design · Dashboard</span>
+          <h3>Online Retail: SQL Business Analysis</h3>
+          <p>Loads about 1 million sales records from a UK online gift shop into MySQL, cleans them, designs a
+            normalised database and answers 11 business questions with SQL.</p>
+          <ul class="results">
+            <li>Revenue grew <strong>2.2%</strong>, driven by bigger orders, not more orders</li>
+            <li>Top 10% of customers bring <strong>63% of revenue</strong>; RFM segments and cohort retention</li>
+            <li>Found and removed a mistaken 74,215-unit order that would have distorted the results</li>
+          </ul>
+          <div class="tools"><span>MySQL</span><span>CTEs</span><span>Window functions</span><span>Python</span><span>Plotly</span></div>
+          <div class="links">
+            <a href="https://rakibshoumik.github.io/sql-business-dashboard/">Live dashboard →</a>
+            <a href="https://github.com/RakibShoumik/sql-business-dashboard">SQL and code →</a>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section>
+    <div class="grid-2">
+      <div>
+        <h2>Other work</h2>
+        <div class="panel">
+          <ul>
+            <li><strong>Free online sample-size calculator</strong> built for a research project:
+              <a href="http://calculating-sample-size-stat-mou.com/">calculating-sample-size-stat-mou.com</a></li>
+            <li><strong>Publication:</strong> <em>Impact of Microcredit on Poverty Reduction in Bangladesh: A Cross-Sectional
+              Study</em> (2024). <a href="https://meijournals.com/ara/index.php/mejcms/article/view/641">Read the article</a></li>
+            <li><strong>Conference paper:</strong> Optimum Sample Size, co-author, 19th National Statistical Conference, Dhaka (2025)</li>
+          </ul>
+        </div>
+      </div>
+      <div>
+        <h2>Skills</h2>
+        <div class="panel">
+          <ul>
+            <li><strong>Statistics:</strong> regression, hypothesis testing, sampling and survey design</li>
+            <li><strong>Machine learning:</strong> classification models, model evaluation, explainable AI (SHAP)</li>
+            <li><strong>Data:</strong> SQL (MySQL), database design, data cleaning</li>
+            <li><strong>Tools:</strong> R (RStudio), Python, SPSS, Excel</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Education</h2>
+    <div class="panel edu">
+      <div class="edu-row">
+        <div><div class="what">MSc in Applied Statistics and Data Science</div><div class="where">Jahangirnagar University, Savar, Dhaka</div></div>
+        <div class="when">2025</div>
+      </div>
+      <div class="edu-row">
+        <div><div class="what">BSc in Statistics</div><div class="where">Shahjalal University of Science and Technology, Sylhet</div></div>
+        <div class="when">2019 – 2024</div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    © 2026 Syed Rakibul Hasan · <a href="https://github.com/RakibShoumik">github.com/RakibShoumik</a><br>
+    The projects on this page are personal portfolio projects on public data, built with help from an AI coding assistant.
+  </footer>
+</div>
+</body>
+</html>
