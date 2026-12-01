@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Syed Rakibul Hasan</title>
-<meta name="description" content="Syed Rakibul Hasan: data analyst and statistician. Portfolio projects in machine learning, explainable AI and SQL.">
+<meta name="description" content="Syed Rakibul Hasan: data analyst and statistician. Portfolio projects in machine learning, explainable AI, survival analysis and SQL.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231F6B4F'/%3E%3Ctext x='32' y='42' font-family='Georgia,serif' font-size='28' fill='white' text-anchor='middle'%3ESR%3C/text%3E%3C/svg%3E">
 <style>
   :root {
@@ -90,6 +90,9 @@
   .links { display: flex; flex-wrap: wrap; gap: 16px; margin-top: auto; padding-top: 4px; }
   .links a { font-weight: 600; text-decoration: none; }
   .links a:hover { text-decoration: underline; }
+  /* Newest project: full-width card, image beside the text on wide screens */
+  .card.featured { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .card.featured img { height: 100%; aspect-ratio: auto; border-bottom: 0; border-right: 1px solid var(--line); }
 
   /* Lists */
   .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
@@ -108,6 +111,8 @@
   @media (max-width: 760px) {
     header { padding: 48px 0 24px; }
     .projects, .grid-2 { grid-template-columns: 1fr; }
+    .card.featured { display: flex; }
+    .card.featured img { height: auto; aspect-ratio: 16 / 9; border-right: 0; border-bottom: 1px solid var(--line); }
     .lead { font-size: 17px; }
   }
 </style>
@@ -130,6 +135,26 @@
     <h2>Portfolio projects</h2>
     <p class="section-note">Personal projects built on free public datasets. They are not client or paid work.</p>
     <div class="projects">
+      <article class="card featured">
+        <img src="images/churn-survival.png" alt="Survival curves showing month-to-month customers leave much sooner than one-year and two-year contract customers" loading="lazy">
+        <div class="card-body">
+          <span class="tag">Survival analysis · Machine learning · Interactive dashboard</span>
+          <h3>Customer Churn Lab</h3>
+          <p>Studies when, why and which of 7,043 telecom customers leave, and whether paying to keep them is worth it.
+            The interactive dashboard lets you compare survival curves, score any customer and run a retention what-if simulator.</p>
+          <ul class="results">
+            <li>Kaplan-Meier curves and a <strong>Cox model stratified by contract</strong> after the proportional hazards test failed</li>
+            <li>Logistic regression beat random forest and gradient boosting: <strong>ROC AUC 0.851</strong>; the riskiest 20% hold 51% of leavers</li>
+            <li>Simulator: targeting by risk turns a losing retention offer into a <strong>profitable</strong> one; limitations stated openly</li>
+          </ul>
+          <div class="tools"><span>Python</span><span>lifelines</span><span>scikit-learn</span><span>k-means</span><span>Plotly</span><span>pytest</span><span>GitHub Actions</span></div>
+          <div class="links">
+            <a href="https://rakibshoumik.github.io/customer-churn-survival/">Live dashboard →</a>
+            <a href="https://github.com/RakibShoumik/customer-churn-survival">Code and results →</a>
+          </div>
+        </div>
+      </article>
+
       <article class="card">
         <img src="images/credit-risk-shap.png" alt="SHAP beeswarm chart showing that late payments push predicted default risk up" loading="lazy">
         <div class="card-body">
@@ -190,8 +215,8 @@
         <h2>Skills</h2>
         <div class="panel">
           <ul>
-            <li><strong>Statistics:</strong> regression, hypothesis testing, sampling and survey design</li>
-            <li><strong>Machine learning:</strong> classification models, model evaluation, explainable AI (SHAP)</li>
+            <li><strong>Statistics:</strong> regression, hypothesis testing, survival analysis (Kaplan-Meier, Cox regression), sampling and survey design</li>
+            <li><strong>Machine learning:</strong> classification models, clustering (k-means), model evaluation, explainable AI (SHAP)</li>
             <li><strong>Data:</strong> SQL (MySQL), database design, data cleaning</li>
             <li><strong>Tools:</strong> R (RStudio), Python, SPSS, Excel</li>
           </ul>
